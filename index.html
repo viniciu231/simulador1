@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulado 1</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        background: #fff;
+        padding: 20px;
+        max-width: 700px;
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #0003;
+    }
+
+    .question {
+        font-size: 18px;
+        margin-bottom: 20px;
+        white-space: pre-line;
+    }
+
+    .option {
+        padding: 12px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        margin: 10px 0;
+        cursor: pointer;
+    }
+
+    .correct {
+        background: #eafaf1;
+        border-color: #27ae60 !important;
+    }
+
+    .wrong {
+        background: #fdecea;
+        border-color: #c0392b !important;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        background: #3498db;
+        color: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background: #2980b9;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div id="quiz-area"></div>
+</div>
+
+<script>
+const perguntas = [
+    {
+        enunciado: `QUESTÃO 01
+
+Os materiais podem ser classificados como condutores ou isolantes.
+
+I - Borracha, mica e vidro podem ser considerados bons isolantes em baixa umidade e 20 °C.
+II - Rigidez dielétrica é o limite máximo do campo elétrico para manter isolamento.
+III - Materiais não podem passar de isolantes para condutores.
+
+A) Não há afirmativa verdadeira.
+B) Há apenas uma afirmativa verdadeira.
+C) Há exatamente duas afirmativas verdadeiras.
+D) Há exatamente três afirmativas verdadeiras.`,
+        alternativas: [
+            "Não há afirmativa verdadeira.",
+            "Há apenas uma afirmativa verdadeira.",
+            "Há exatamente duas afirmativas verdadeiras.",
+            "Há exatamente três afirmativas verdadeiras."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 02
+
+O arco elétrico é um fenômeno perigoso. Assinale:
+
+A) Apenas uma descarga luminosa sem risco.
+B) Corrente passando pelo corpo humano.
+C) Passagem de corrente pelo ar com calor e risco.
+D) Interrupção total da corrente elétrica.`,
+        alternativas: [
+            "Apenas uma descarga luminosa sem risco.",
+            "Corrente passando pelo corpo humano.",
+            "Passagem de corrente pelo ar com calor e risco.",
+            "Interrupção total da corrente elétrica."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 03
+
+A corrente elétrica é:
+
+A) Energia acumulada no fio.
+B) Movimento ordenado dos elétrons.
+C) Força que empurra elétrons.
+D) Igual à tensão elétrica.`,
+        alternativas: [
+            "Energia acumulada no fio.",
+            "Movimento ordenado dos elétrons.",
+            "Força que empurra elétrons.",
+            "Igual à tensão elétrica."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 04
+
+Sobre materiais condutores:
+
+A) Impedem totalmente a corrente.
+B) Possuem muitos elétrons livres (cobre/alumínio).
+C) Armazenam energia como baterias.
+D) Aumentam a tensão naturalmente.`,
+        alternativas: [
+            "Impedem totalmente a corrente.",
+            "Possuem muitos elétrons livres (cobre/alumínio).",
+            "Armazenam energia como baterias.",
+            "Aumentam a tensão naturalmente."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 05
+
+Tensão, corrente, resistência e potência:
+
+A) Todas definições corretas.
+B) Corrente empurra elétrons.
+C) Potência é dificuldade de passagem.
+D) Resistência move elétrons.`,
+        alternativas: [
+            "Tensão move elétrons; corrente é fluxo; resistência é dificuldade; potência é energia por tempo.",
+            "Corrente empurra elétrons; tensão é energia acumulada.",
+            "Potência é dificuldade de passagem.",
+            "Resistência move elétrons."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 06
+
+Resistência elétrica:
+
+A) Maior bitola = maior resistência.
+B) Resistência aumenta com comprimento e diminui com bitola.
+C) Sempre igual.
+D) Depende só do material.`,
+        alternativas: [
+            "Maior bitola = maior resistência.",
+            "Resistência aumenta com comprimento e diminui com bitola.",
+            "Sempre igual.",
+            "Depende só do material."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 07
+
+Lei de Ohm: 120V / 6Ω = ?
+
+A) 10A
+B) 15A
+C) 20A
+D) 25A`,
+        alternativas: ["10A", "15A", "20A", "25A"],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 08
+
+Corrente contínua e alternada:
+
+A) CC muda sentido várias vezes.
+B) CA muda sentido; CC é unidirecional.
+C) CC só existe em baixa tensão.
+D) CC só em baterias.`,
+        alternativas: [
+            "CC muda sentido várias vezes.",
+            "CA muda sentido; CC é unidirecional.",
+            "CC só existe em baixa tensão.",
+            "CC só em baterias."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 09
+
+Frequência no Brasil:
+
+A) 50 Hz
+B) 60 Hz
+C) 120 Hz
+D) 30 Hz`,
+        alternativas: ["50 Hz", "60 Hz", "120 Hz", "30 Hz"],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 10
+
+Usinas hidrelétricas:
+
+A) Energia potencial vira elétrica diretamente.
+B) Turbina transforma elétrica em mecânica.
+C) Água → turbina → mecânica → elétrica.
+D) Geração ocorre nas linhas de transmissão.`,
+        alternativas: [
+            "Energia potencial vira elétrica diretamente.",
+            "Turbina transforma elétrica em mecânica.",
+            "Água → turbina → mecânica → elétrica.",
+            "Geração ocorre nas linhas de transmissão."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 11
+
+Geradores elétricos:
+
+A) Energia térmica → elétrica.
+B) Movimento campo magnético + condutores = indução.
+C) Gerador cria elétrons.
+D) Atrito do ar gera faíscas.`,
+        alternativas: [
+            "Energia térmica → elétrica.",
+            "Movimento campo magnético + condutores = indução.",
+            "Gerador cria elétrons.",
+            "Atrito do ar gera faíscas."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 12
+
+Gerador trifásico:
+
+A) 3 enrolamentos defasados 120°.
+B) Gera apenas 1 fase.
+C) 3 turbinas.
+D) Gera CC e converte para CA.`,
+        alternativas: [
+            "3 enrolamentos defasados 120°.",
+            "Gera apenas 1 fase.",
+            "3 turbinas.",
+            "Gera CC e converte para CA."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 13 — INCORRETA
+
+A) Fase-neutro = tensão de fase.
+B) Duas fases = tensão de linha.
+C) 127/220 é comum.
+D) Fase-neutro = duas fases.`,
+        alternativas: [
+            "Fase-neutro = tensão de fase.",
+            "Duas fases = tensão de linha.",
+            "127/220 é comum.",
+            "Fase-neutro = duas fases."
+        ],
+        correta: 3
+    },
+    {
+        enunciado: `QUESTÃO 14
+
+Estrela e Triângulo:
+
+A) Estrela entre fases.
+B) Triângulo fase-neutro.
+C) Estrela: fase-neutro (127/220).
+D) Triângulo usa neutro.`,
+        alternativas: [
+            "Estrela entre fases.",
+            "Triângulo fase-neutro.",
+            "Estrela: fase-neutro.",
+            "Triângulo usa neutro."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 15 — INCORRETA
+
+A) Pico é valor máximo.
+B) Eficaz é referência prática.
+C) Pico > eficaz.
+D) Eficaz > pico.`,
+        alternativas: [
+            "Pico é valor máximo.",
+            "Eficaz é referência prática.",
+            "Pico > eficaz.",
+            "Eficaz > pico."
+        ],
+        correta: 3
+    },
+    {
+        enunciado: `QUESTÃO 16 — INCORRETA
+
+A) 220V é eficaz.
+B) Pico é maior que eficaz.
+C) Pico é ponto mais alto.
+D) Eficaz > pico.`,
+        alternativas: [
+            "220V é eficaz.",
+            "Pico é maior que eficaz.",
+            "Pico é ponto mais alto.",
+            "Eficaz > pico."
+        ],
+        correta: 3
+    }
+];
+
+let indice = 0;
+
+function carregarPergunta() {
+    const area = document.getElementById("quiz-area");
+    const q = perguntas[indice];
+
+    let html = `<div class='question'><strong>${q.enunciado}</strong></div>`;
+
+    q.alternativas.forEach((alt, i) => {
+        html += `<div class='option' onclick='verificar(${i}, this)'>${alt}</div>`;
+    });
+
+    area.innerHTML = html;
+}
+
+function verificar(sel, elemento) {
+    const correta = perguntas[indice].correta;
+
+    const opcoes = document.querySelectorAll('.option');
+    opcoes.forEach(o => o.style.pointerEvents = "none");
+
+    if (sel === correta) {
+        elemento.classList.add("correct");
+    } else {
+        elemento.classList.add("wrong");
+        opcoes[correta].classList.add("correct");
+    }
+
+    const area = document.getElementById("quiz-area");
+    area.innerHTML += `<button onclick="proxima()">Próximo</button>`;
+}
+
+function proxima() {
+    indice++;
+    if (indice < perguntas.length) carregarPergunta();
+    else document.getElementById("quiz-area").innerHTML = "<h2>Simulado Finalizado!</h2>";
+}
+
+carregarPergunta();
+</script>
+
+</body>
+</html>
